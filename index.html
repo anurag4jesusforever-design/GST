@@ -1499,6 +1499,50 @@
             #founder .founder-quote { font-size: 1.04rem !important; }
             #founder .founder-stats { margin-bottom: 0.95rem; }
         }
+
+        /* --- FOUNDER: SIDE STATS WITH FADE + SPARKLE --- */
+        #founder { position: relative; overflow: hidden; }
+        #founder .founder-container { position: relative; width: min(100%, 1120px); }
+        #founder .founder-stat { position: relative; }
+        #founder .founder-stat::before, #founder .founder-stat::after {
+            content: ""; position: absolute; width: 5px; height: 5px; border-radius: 50%;
+            background: var(--gold); opacity: 0; pointer-events: none;
+        }
+        #founder .founder-stat::before { top: 8px; right: 14px; }
+        #founder .founder-stat::after { bottom: 10px; left: 16px; width: 3px; height: 3px; }
+        #founder.in-view .founder-stat::before { animation: founderSparkle 2.6s ease-in-out infinite; }
+        #founder.in-view .founder-stat::after { animation: founderSparkle 2.6s ease-in-out 1.2s infinite; }
+        @keyframes founderSparkle { 0%,100% { opacity: 0; transform: scale(0.4); } 50% { opacity: 0.95; transform: scale(1.5); } }
+        @media (min-width: 1024px) {
+            #founder .founder-stats { margin: 0; }
+            #founder .founder-stat {
+                position: absolute; top: 46%; width: 178px; padding: 1.15rem 1rem;
+                border: 1px solid rgba(255,215,0,0.28); border-radius: 20px;
+                background: rgba(255,255,255,0.035); backdrop-filter: blur(10px);
+                opacity: 0;
+            }
+            #founder .stat-left { left: 0; transform: translate(-26px, -50%); }
+            #founder .stat-right { right: 0; transform: translate(26px, -50%); }
+            #founder .stat-bottom { top: auto; bottom: 2%; left: 50%; width: 168px; transform: translate(-50%, 22px); }
+            #founder.in-view .stat-left { animation: founderInLeft 0.9s ease 0.25s forwards; }
+            #founder.in-view .stat-right { animation: founderInRight 0.9s ease 0.45s forwards; }
+            #founder.in-view .stat-bottom { animation: founderInBottom 0.9s ease 0.65s forwards; }
+            #founder .founder-desc, #founder .founder-quote { max-width: 650px; margin-inline: auto; }
+        }
+        @keyframes founderInLeft { to { opacity: 1; transform: translate(0, -50%); } }
+        @keyframes founderInRight { to { opacity: 1; transform: translate(0, -50%); } }
+        @keyframes founderInBottom { to { opacity: 1; transform: translate(-50%, 0); } }
+        @media (max-width: 1023px) {
+            #founder .founder-stat { opacity: 0; transform: translateY(16px); }
+            #founder.in-view .founder-stat { animation: founderInUp 0.8s ease forwards; }
+            #founder.in-view .stat-right { animation-delay: 0.18s; }
+            #founder.in-view .stat-bottom { animation-delay: 0.36s; }
+        }
+        @keyframes founderInUp { to { opacity: 1; transform: translateY(0); } }
+        @media (prefers-reduced-motion: reduce) {
+            #founder .founder-stat { opacity: 1 !important; animation: none !important; }
+            #founder .founder-stat::before, #founder .founder-stat::after { animation: none !important; }
+        }
     </style>
 </head>
 <body>
@@ -1588,9 +1632,9 @@
             <p class="founder-role">Founder &amp; Evangelist</p>
             <div class="divider-gold"></div>
             <div class="founder-stats">
-                <div><strong>25+</strong><span>States in India</span></div>
-                <div><strong>Thousands</strong><span>Led to Christ</span></div>
-                <div><strong>2009</strong><span>Mission Since</span></div>
+                <div class="founder-stat stat-left"><strong>25+</strong><span>States in India</span></div>
+                <div class="founder-stat stat-right"><strong>Thousands</strong><span>Led to Christ</span></div>
+                <div class="founder-stat stat-bottom"><strong>2009</strong><span>Mission Since</span></div>
             </div>
             <div class="founder-desc">
                 <p>K. Daniel is the founder of GOD SOLDIERS TEAM GLOBAL. He is an evangelist who has spent most of his ministry preaching the gospel in more than 25 states in India and globally.</p>
@@ -2023,6 +2067,13 @@ All glory to God! ❤️</p>
                 console.warn('AOS failed to initialize:', e);
             }
 
+
+            const founderSection = document.getElementById('founder');
+            if (founderSection) {
+                new IntersectionObserver((entries, obs) => {
+                    entries.forEach(e => { if (e.isIntersecting) { founderSection.classList.add('in-view'); obs.disconnect(); } });
+                }, { threshold: 0.25 }).observe(founderSection);
+            }
             initParticles();
             animateParticles();
             initMagneticButtons();
