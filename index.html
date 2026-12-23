@@ -1391,6 +1391,35 @@
             .testimonials-hint .hint-arrow { animation: none; }
             .testimonials-swiper .swiper-slide { transition: none; }
         }
+
+        /* --- HERO: TRUE CENTRE (EST. 2009 to JOIN THE ARMY) --- */
+        .hero {
+            min-height: 100svh;
+            display: grid;
+            place-items: center;
+            padding: clamp(6.5rem, 12vh, 8rem) var(--space-lg);
+            text-align: center;
+        }
+        .hero-content {
+            width: min(100%, 1120px);
+            margin-inline: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .hero-subtitle, .hero .display-text, .hero-description, .hero .btn-magnetic-wrap {
+            margin-inline: auto;
+            text-align: center;
+        }
+        .hero-subtitle { text-indent: 6px; }
+        .hero .btn-brutal { text-indent: 3px; }
+        .hero .btn-magnetic-wrap { display: flex; justify-content: center; width: 100%; }
+        @media (max-width: 768px) {
+            .hero { padding: 6.5rem var(--space-md); }
+            .hero-subtitle { text-indent: 2px; }
+        }
     </style>
 </head>
 <body>
