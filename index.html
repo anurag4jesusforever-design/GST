@@ -1513,26 +1513,26 @@
         #founder.in-view .founder-stat::before { animation: founderSparkle 2.6s ease-in-out infinite; }
         #founder.in-view .founder-stat::after { animation: founderSparkle 2.6s ease-in-out 1.2s infinite; }
         @keyframes founderSparkle { 0%,100% { opacity: 0; transform: scale(0.4); } 50% { opacity: 0.95; transform: scale(1.5); } }
-        @media (min-width: 1024px) {
+        @media (min-width: 1280px) {
             #founder .founder-stats { margin: 0; }
             #founder .founder-stat {
-                position: absolute; top: 46%; width: 178px; padding: 1.15rem 1rem;
+                position: absolute; top: 46%; width: 165px; padding: 1.15rem 1rem;
                 border: 1px solid rgba(255,215,0,0.28); border-radius: 20px;
                 background: rgba(255,255,255,0.035); backdrop-filter: blur(10px);
                 opacity: 0;
             }
-            #founder .stat-left { left: 0; top: 34%; transform: translate(-26px, -50%); }
-            #founder .stat-right { right: 0; transform: translate(26px, -50%); }
-            #founder .stat-bottom { left: 0; top: 64%; transform: translate(-26px, -50%); }
+            #founder .stat-left { left: -72px; top: 34%; transform: translate(-26px, -50%); }
+            #founder .stat-right { right: -72px; transform: translate(26px, -50%); }
+            #founder .stat-bottom { left: -72px; top: 64%; transform: translate(-26px, -50%); }
             #founder.in-view .stat-left { animation: founderInLeft 0.9s ease 0.25s forwards; }
             #founder.in-view .stat-right { animation: founderInRight 0.9s ease 0.45s forwards; }
             #founder.in-view .stat-bottom { animation: founderInLeft 0.9s ease 0.65s forwards; }
-            #founder .founder-desc, #founder .founder-quote { max-width: 650px; margin-inline: auto; }
+            #founder .founder-desc, #founder .founder-quote { max-width: 600px; margin-inline: auto; }
         }
         @keyframes founderInLeft { to { opacity: 1; transform: translate(0, -50%); } }
         @keyframes founderInRight { to { opacity: 1; transform: translate(0, -50%); } }
         @keyframes founderInBottom { to { opacity: 1; transform: translate(-50%, 0); } }
-        @media (max-width: 1023px) {
+        @media (max-width: 1279px) {
             #founder .founder-stat { opacity: 0; transform: translateY(16px); }
             #founder.in-view .founder-stat { animation: founderInUp 0.8s ease forwards; }
             #founder.in-view .stat-right { animation-delay: 0.18s; }
