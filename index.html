@@ -1462,6 +1462,22 @@
             #story .story-photo { width: min(100%, 430px); }
             #story .story-photo > div { transform: rotate(0deg) !important; }
         }
+
+        /* --- FOUNDER: NAME, IMPACT, QUOTE --- */
+        .founder-tag { text-align: center; text-indent: 5px; }
+        .founder-name { font-size: clamp(2.3rem, 6vw, 3.6rem); line-height: 1.1; margin-bottom: 0.55rem; }
+        .founder-role { color: var(--gold); letter-spacing: 4px; text-indent: 4px; text-transform: uppercase; font-size: 0.8rem; font-weight: 800; }
+        .founder-stats { display: flex; justify-content: center; gap: clamp(1.2rem, 6vw, 4rem); flex-wrap: wrap; margin: 0 auto var(--space-xl); }
+        .founder-stats div { display: flex; flex-direction: column; gap: 0.3rem; min-width: 105px; }
+        .founder-stats strong { color: var(--gold); font-family: 'Cinzel', serif; font-size: clamp(1.35rem, 4vw, 2rem); }
+        .founder-stats span { color: #aaa; font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; }
+        .founder-quote { font-size: clamp(1.25rem, 3.4vw, 1.65rem) !important; line-height: 1.65; }
+        .founder-quote::before { content: "\201C"; display: block; font-family: Georgia, serif; font-size: 3.2rem; line-height: 0.55; color: var(--gold); margin-bottom: 0.8rem; }
+        @media (max-width: 768px) {
+            .founder-desc p { font-size: 1rem !important; line-height: 1.8; }
+            .founder-stats { gap: 1rem; }
+            .founder-stats div { min-width: 92px; }
+        }
     </style>
 </head>
 <body>
@@ -1546,10 +1562,18 @@
             <div class="founder-img-wrapper">
                 <img src="Dan.jpg" alt="K. Daniel Founder" loading="lazy" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='800' viewBox='0 0 800 800'%3E%3Crect width='800' height='800' fill='%23050505'/%3E%3Ccircle cx='400' cy='340' r='150' fill='none' stroke='%23FFD700' stroke-width='6'/%3E%3Ctext x='400' y='365' text-anchor='middle' font-family='Georgia,serif' font-size='72' font-weight='700' fill='%23FFD700'%3EGST%3C/text%3E%3Ctext x='400' y='575' text-anchor='middle' font-family='Arial,sans-serif' font-size='34' letter-spacing='8' fill='%23ffffff'%3EGLOBAL%3C/text%3E%3C/svg%3E'">
             </div>
-            <h2 style="font-size: clamp(2rem, 5vw, 3rem); margin-bottom: var(--space-md);">Our Founder</h2>
+            <span class="section-tag founder-tag">Our Founder</span>
+            <h2 class="founder-name">K. Daniel</h2>
+            <p class="founder-role">Founder &amp; Evangelist</p>
             <div class="divider-gold"></div>
+            <div class="founder-stats">
+                <div><strong>25+</strong><span>States in India</span></div>
+                <div><strong>Thousands</strong><span>Led to Christ</span></div>
+                <div><strong>2009</strong><span>Mission Since</span></div>
+            </div>
             <div class="founder-desc">
-                <p>K. Daniel is the founder of GOD SOLDIERS TEAM GLOBAL. He is an evangelist who has spent most of his ministry preaching the gospel in more than 25 states in India and globally. As a missionary, Daniel has led thousands of people to Christ face-to-face through open-air evangelistic campaigns in some of the most dangerous, difficult, and remote locations on earth.</p>
+                <p>K. Daniel is the founder of GOD SOLDIERS TEAM GLOBAL. He is an evangelist who has spent most of his ministry preaching the gospel in more than 25 states in India and globally.</p>
+                <p>As a missionary, Daniel has led thousands of people to Christ face-to-face through open-air evangelistic campaigns in some of the most dangerous, difficult, and remote locations on earth.</p>
                 <p class="founder-quote">
                     "God is working to create a community of redeemed people from every tribe, tongue and nation for His glory."
                 </p>
