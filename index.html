@@ -1521,12 +1521,12 @@
                 background: rgba(255,255,255,0.035); backdrop-filter: blur(10px);
                 opacity: 0;
             }
-            #founder .stat-left { left: 0; transform: translate(-26px, -50%); }
+            #founder .stat-left { left: 0; top: 34%; transform: translate(-26px, -50%); }
             #founder .stat-right { right: 0; transform: translate(26px, -50%); }
-            #founder .stat-bottom { top: auto; bottom: 2%; left: 50%; width: 168px; transform: translate(-50%, 22px); }
+            #founder .stat-bottom { left: 0; top: 64%; transform: translate(-26px, -50%); }
             #founder.in-view .stat-left { animation: founderInLeft 0.9s ease 0.25s forwards; }
             #founder.in-view .stat-right { animation: founderInRight 0.9s ease 0.45s forwards; }
-            #founder.in-view .stat-bottom { animation: founderInBottom 0.9s ease 0.65s forwards; }
+            #founder.in-view .stat-bottom { animation: founderInLeft 0.9s ease 0.65s forwards; }
             #founder .founder-desc, #founder .founder-quote { max-width: 650px; margin-inline: auto; }
         }
         @keyframes founderInLeft { to { opacity: 1; transform: translate(0, -50%); } }
