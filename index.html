@@ -1710,6 +1710,18 @@
         .footer-email a { color: #ddd; text-decoration: none; }
         .footer-email a:hover { color: var(--gold); }
         #enlist-footer .footer-copyright { margin-top: 1.4rem; }
+
+        /* --- EVENTS --- */
+        #events { min-height: 100svh; display: grid; align-content: center; padding: 5.4rem 1.25rem 1.6rem; text-align: center; }
+        #events h2 { font-size: clamp(1.9rem, 4.5vw, 2.7rem); }
+        .events-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; width: min(1050px, 100%); margin: 1.4rem auto 0; }
+        .event-card { padding: 1.6rem 1.2rem; border: 1px solid rgba(255,215,0,.3); border-radius: 22px; background: rgba(255,255,255,.03); }
+        .event-card i { color: var(--gold); font-size: 1.8rem; margin-bottom: 0.8rem; }
+        .event-card h3 { margin-bottom: 0.55rem; }
+        .event-card p { color: #bbb; line-height: 1.6; margin-bottom: 0.9rem; }
+        .event-card span { color: var(--gold); font-weight: 700; font-size: 0.9rem; }
+        .events-cta { margin-top: 1.5rem; }
+        @media (max-width: 768px) { .events-grid { grid-template-columns: 1fr; } .event-card { padding: 1.1rem; } }
     </style>
 </head>
 <body>
@@ -2075,12 +2087,28 @@ All glory to God! ❤️</p>
             </div>
             <!-- MISSION 10 -->
             <div class="mission-card" data-aos="fade-up" data-aos-delay="100">
-                <div class="mission-img" style="background-image: url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="mission-img" style="background-image: url('https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=600&q=80');"></div>
                 <div class="mission-info">
                     <h3>Jesus Love Mission</h3>
                 </div>
             </div>
         </div>
+    </section>
+
+
+    <!-- EVENTS SECTION -->
+    <section id="events" class="section-padding">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-tag">Gather With Us</span>
+            <h2>Upcoming Gatherings</h2>
+            <div class="divider-gold"></div>
+        </div>
+        <div class="events-grid" data-aos="fade-up">
+            <div class="event-card"><i class="fas fa-bullhorn"></i><h3>Outreach Bootcamp</h3><p>Training and sending evangelists into the harvest field.</p><span>Dates announced soon</span></div>
+            <div class="event-card"><i class="fas fa-book-open"></i><h3>Disciple School Batch</h3><p>The next 3-month intensive for spiritual warriors.</p><span>Dates announced soon</span></div>
+            <div class="event-card"><i class="fas fa-hands-praying"></i><h3>Prayer &amp; Counselling</h3><p>Come as you are. We will listen, pray and walk with you.</p><span>Open — reach out anytime</span></div>
+        </div>
+        <p class="events-cta"><a href="#contact" class="btn-brutal">Ask About Gatherings</a></p>
     </section>
 
     <!-- BLOGS SECTION -->
