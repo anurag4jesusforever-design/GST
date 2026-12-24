@@ -1771,8 +1771,8 @@
             <p class="hero-description">We are the Soldiers of the Cross. A generation rising to fulfill the Great Commission with power and fire.</p>
             
             <div class="btn-magnetic-wrap">
-                <a href="#contact" class="btn-brutal btn-magnetic">JOIN THE ARMY</a>
-                <a href="#counselling" class="btn-brutal btn-prayer">NEED PRAYER?</a>
+                <a href="https://ig.me/m/god_soldiers_team" target="_blank" rel="noopener noreferrer" data-ig-message="Hello God Soldiers Team, I want to join the army. Please guide me." class="btn-brutal btn-magnetic">JOIN THE ARMY</a>
+                <a href="https://ig.me/m/god_soldiers_team" target="_blank" rel="noopener noreferrer" data-ig-message="Hello, I need prayer. Please pray for me." class="btn-brutal btn-prayer">NEED PRAYER?</a>
             </div>
         </div>
         <a class="scroll-cue" href="#story" aria-label="Scroll to our story">Scroll</a>
@@ -1978,7 +1978,7 @@ All glory to God! ❤️</p>
                 <div><i class="fas fa-hands-praying"></i><span>Pray</span></div>
                 <div><i class="fas fa-compass"></i><span>Guide</span></div>
             </div>
-            <a href="#contact" class="btn-brutal">Talk to Someone</a>
+            <a href="https://ig.me/m/god_soldiers_team" target="_blank" rel="noopener noreferrer" data-ig-message="Hello, I need counselling. Please talk to me." class="btn-brutal">Talk to Someone</a>
             <p class="counselling-verse">&ldquo;Come to me, all you who are weary and burdened, and I will give you rest.&rdquo;<span>Matthew 11:28</span></p>
             <p class="counselling-private"><i class="fas fa-lock"></i> Your conversation stays private.</p>
             <p class="counselling-safety">If you may act on thoughts of harming yourself, please contact your local emergency services or someone near you right away.</p>
@@ -1999,7 +1999,7 @@ All glory to God! ❤️</p>
                 <div><i class="fas fa-shield-halved"></i><span>Equip</span></div>
                 <div><i class="fas fa-earth-asia"></i><span>Send</span></div>
             </div>
-            <a href="#contact" class="btn-brutal">Enrol in Bootcamp</a>
+            <a href="https://ig.me/m/god_soldiers_team" target="_blank" rel="noopener noreferrer" data-ig-message="Hello, I want to enrol in the Outreach Bootcamp. Please share the details." class="btn-brutal">Enrol in Bootcamp</a>
             <p class="outreach-verse">&ldquo;Go into all the world and preach the gospel to all creation.&rdquo;<span>Mark 16:15</span></p>
         </div>
     </section>
@@ -2108,7 +2108,7 @@ All glory to God! ❤️</p>
             <div class="event-card"><i class="fas fa-book-open"></i><h3>Disciple School Batch</h3><p>The next 3-month intensive for spiritual warriors.</p><span>Dates announced soon</span></div>
             <div class="event-card"><i class="fas fa-hands-praying"></i><h3>Prayer &amp; Counselling</h3><p>Come as you are. We will listen, pray and walk with you.</p><span>Open — reach out anytime</span></div>
         </div>
-        <p class="events-cta"><a href="#contact" class="btn-brutal">Ask About Gatherings</a></p>
+        <p class="events-cta"><a href="https://ig.me/m/god_soldiers_team" target="_blank" rel="noopener noreferrer" data-ig-message="Hello, I want to know about your upcoming gatherings." class="btn-brutal">Ask About Gatherings</a></p>
     </section>
 
     <!-- BLOGS SECTION -->
@@ -2191,7 +2191,7 @@ All glory to God! ❤️</p>
             <p>“Lord Jesus, I believe You are the Son of God. I believe You died on the cross for my sins and rose again. Please forgive me, cleanse me, and come into my heart. I accept You as my Lord and Saviour. Lead my life from today. Amen.”</p>
             <p class="salvation-ref">“If you declare with your mouth, ‘Jesus is Lord,’ and believe in your heart that God raised him from the dead, you will be saved.” — Romans 10:9</p>
             <p class="salvation-verse">“To all who did receive him, he gave the right to become children of God.”<span>— John 1:12</span></p>
-            <a href="#contact" class="btn-brutal">I Prayed — Talk to Someone</a>
+            <a href="https://ig.me/m/god_soldiers_team" target="_blank" rel="noopener noreferrer" data-ig-message="Hello, I prayed and accepted Jesus. Please guide me on my next steps." class="btn-brutal">I Prayed — Talk to Someone</a>
         </div>
     </section>
 
@@ -2205,12 +2205,12 @@ All glory to God! ❤️</p>
             <h2>Join the Army</h2>
             <p>The world is waiting for the manifestation of the Sons of God.<span class="footer-verse-ref">— Romans 8:19</span></p>
             <div class="btn-magnetic-wrap">
-                <a href="mailto:godsoldiersteam@gmail.com" class="btn-brutal btn-magnetic">Enlist Now</a>
+                <a href="https://ig.me/m/god_soldiers_team" target="_blank" rel="noopener noreferrer" data-ig-message="Hello God Soldiers Team, I want to enlist. Please guide me." class="btn-brutal btn-magnetic">Enlist Now</a>
             </div>
             <p class="footer-email"><a href="mailto:godsoldiersteam@gmail.com">godsoldiersteam@gmail.com</a></p>
             <div class="social-links">
                 <i class="fab fa-youtube"></i>
-                <i class="fab fa-instagram"></i>
+                <a href="https://www.instagram.com/god_soldiers_team" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                 <i class="fab fa-facebook"></i>
             </div>
             <p class="footer-copyright">© 2026 GST GLOBAL. DESIGNED WITH GLORY.</p>
@@ -2529,6 +2529,27 @@ All glory to God! ❤️</p>
                 item.style.transform = 'scale(1.08) translate(' + (x * 8) + 'px,' + (y * 8) + 'px)';
             });
             item.addEventListener('pointerleave', function () { item.style.transform = ''; });
+        });
+    })();
+    </script>
+
+    <script>
+    (function () {
+        document.querySelectorAll('[data-ig-message]').forEach(function (a) {
+            a.addEventListener('click', function (e) {
+                var msg = a.dataset.igMessage;
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    e.preventDefault();
+                    navigator.clipboard.writeText(msg).catch(function () {}).then(function () {
+                        var t = document.createElement('div');
+                        t.textContent = 'Message copied — paste it in the Instagram chat';
+                        t.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99999;background:#111;color:#FFD700;border:1px solid #FFD700;border-radius:999px;padding:0.7rem 1.2rem;font-weight:700;';
+                        document.body.appendChild(t);
+                        setTimeout(function () { t.remove(); }, 3500);
+                        window.open(a.href, '_blank', 'noopener');
+                    });
+                }
+            });
         });
     })();
     </script>
