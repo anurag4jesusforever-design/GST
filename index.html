@@ -1628,6 +1628,12 @@
             #missions .mission-info { padding: 1.6rem 0.45rem 0.6rem; }
             #missions .mission-info h3 { font-size: 0.8rem; }
         }
+
+        /* --- BLOGS: LATEST POSTS FROM OFFICIAL BLOG --- */
+        a.blog-card { display: block; color: inherit; text-decoration: none; }
+        .blog-card-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .blog-read-more { color: var(--gold); font-weight: 700; font-size: 0.9rem; }
+        .blogs-loading { grid-column: 1 / -1; text-align: center; color: #aaa; }
     </style>
 </head>
 <body>
@@ -2015,38 +2021,9 @@ All glory to God! ❤️</p>
             </p>
         </div>
         
-        <!-- Blog Preview Cards -->
-        <div class="blog-preview-grid" data-aos="fade-up">
-            <div class="blog-card">
-                <div class="blog-card-image">
-                    <i class="fas fa-blog"></i>
-                </div>
-                <div class="blog-card-content">
-                    <span class="date"><i class="far fa-calendar"></i> Latest Posts</span>
-                    <h3>Testimonies & Teachings</h3>
-                    <p>Read powerful stories of transformation and deep biblical teachings from our ministry.</p>
-                </div>
-            </div>
-            <div class="blog-card">
-                <div class="blog-card-image">
-                    <i class="fas fa-globe-asia"></i>
-                </div>
-                <div class="blog-card-content">
-                    <span class="date"><i class="far fa-calendar"></i> Mission Updates</span>
-                    <h3>Mission Field Reports</h3>
-                    <p>Follow our teams as they reach the unreached across India and beyond.</p>
-                </div>
-            </div>
-            <div class="blog-card">
-                <div class="blog-card-image">
-                    <i class="fas fa-fire"></i>
-                </div>
-                <div class="blog-card-content">
-                    <span class="date"><i class="far fa-calendar"></i> Weekly Devotionals</span>
-                    <h3>Fire & Word</h3>
-                    <p>Weekly devotionals to ignite your faith and draw you closer to God.</p>
-                </div>
-            </div>
+        <!-- Latest blogs loaded live from the official blog -->
+        <div class="blog-preview-grid" id="latestBlogs" data-aos="fade-up">
+            <p class="blogs-loading">Loading the latest blogs…</p>
         </div>
         
         <!-- Visit Blog Button -->
@@ -2367,5 +2344,45 @@ All glory to God! ❤️</p>
             }
         });
     </script>
+
+    <script>
+    function gstBlogFeed(data) {
+        var wrap = document.getElementById('latestBlogs');
+        if (!wrap) return;
+        var entries = (data && data.feed && data.feed.entry) || [];
+        wrap.innerHTML = '';
+        if (!entries.length) {
+            wrap.innerHTML = '<p class="blogs-loading">Visit our blog to read the latest posts.</p>';
+            return;
+        }
+        entries.slice(0, 3).forEach(function (e) {
+            var link = '#';
+            (e.link || []).forEach(function (l) { if (l.rel === 'alternate') link = l.href; });
+            var card = document.createElement('a');
+            card.className = 'blog-card'; card.href = link; card.target = '_blank'; card.rel = 'noopener noreferrer';
+            var imgWrap = document.createElement('div'); imgWrap.className = 'blog-card-image';
+            var thumb = e['media$thumbnail'] && e['media$thumbnail'].url;
+            if (thumb) {
+                var img = document.createElement('img');
+                img.src = thumb.replace(/\/s\d+(-c)?\//, '/s640/');
+                img.alt = ''; img.loading = 'lazy'; imgWrap.appendChild(img);
+            } else {
+                imgWrap.innerHTML = '<i class="fas fa-blog"></i>';
+            }
+            var content = document.createElement('div'); content.className = 'blog-card-content';
+            var date = document.createElement('span'); date.className = 'date';
+            var d = new Date(e.published.$t);
+            date.textContent = isNaN(d) ? 'Latest Post' : d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+            var h = document.createElement('h3'); h.textContent = e.title.$t;
+            var tmp = document.createElement('div'); tmp.innerHTML = (e.summary && e.summary.$t) || (e.content && e.content.$t) || '';
+            var text = (tmp.textContent || '').replace(/\s+/g, ' ').trim();
+            var p = document.createElement('p'); p.textContent = text.length > 140 ? text.slice(0, 140).trim() + '…' : text;
+            var more = document.createElement('span'); more.className = 'blog-read-more'; more.textContent = 'Read more →';
+            content.appendChild(date); content.appendChild(h); content.appendChild(p); content.appendChild(more);
+            card.appendChild(imgWrap); card.appendChild(content); wrap.appendChild(card);
+        });
+    }
+    </script>
+    <script src="https://god-soldiers-team-global.blogspot.com/feeds/posts/default?alt=json-in-script&max-results=3&callback=gstBlogFeed"></script>
 </body>
 </html>
