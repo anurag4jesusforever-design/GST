@@ -1674,6 +1674,28 @@
         .salvation-verse { font-style: italic; margin: 0.9rem 0 1.2rem; }
         .salvation-verse span { display: block; color: var(--gold); font-style: normal; font-weight: 700; margin-top: 0.25rem; }
         @media (max-width: 768px) { #accept { padding-top: 5rem; } .salvation-prayer { padding: 1.15rem; } }
+
+        /* --- CORE BELIEFS: PLAYFUL BUBBLES --- */
+        #beliefs .beliefs-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.9rem; width: min(980px, 100%); }
+        #beliefs .belief-item { border-radius: 999px; padding: 1rem 1.5rem; background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.22), rgba(255,215,0,.08) 45%, rgba(255,255,255,.03)); box-shadow: inset 0 0 18px rgba(255,215,0,.12), 0 10px 28px rgba(0,0,0,.35); transition: transform .25s ease, background .3s, border-color .3s; will-change: transform; }
+        #beliefs .belief-item > span { display: inline-block; animation: beliefFloat 4.5s ease-in-out infinite; }
+        #beliefs .belief-item:nth-child(3n) > span { animation-delay: -1.4s; }
+        #beliefs .belief-item:nth-child(4n) > span { animation-delay: -2.6s; }
+        @keyframes beliefFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+        #beliefs .belief-item:hover { transform: scale(1.07); }
+        #beliefs .belief-item.explored { border-color: rgba(255,215,0,.75); }
+        #beliefs .belief-item.active { background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.5), rgba(255,215,0,.85)); color: #111; transform: scale(1.1); }
+        .belief-panel { width: min(760px, 100%); min-height: 118px; margin: 1.4rem auto 0; padding: 1.1rem 1.4rem; border: 1px solid rgba(255,215,0,.4); border-radius: 22px; background: rgba(255,255,255,.03); }
+        .belief-panel h3 { color: var(--gold); margin-bottom: 0.45rem; }
+        .belief-panel p { color: #ddd; line-height: 1.6; }
+        .belief-panel-ref { color: var(--gold) !important; font-weight: 700; margin-top: 0.45rem; }
+        #beliefsProgress { color: var(--gold); font-weight: 700; }
+        @media (prefers-reduced-motion: reduce) { #beliefs .belief-item > span { animation: none; } }
+        @media (max-width: 768px) {
+            #beliefs .beliefs-grid { gap: 0.6rem; }
+            #beliefs .belief-item { padding: 0.75rem 1rem; font-size: 0.82rem; }
+            .belief-panel { min-height: 104px; padding: 0.95rem 1rem; }
+        }
     </style>
 </head>
 <body>
@@ -2082,7 +2104,7 @@ All glory to God! ❤️</p>
             <h2>Our Core Beliefs</h2>
             <div class="divider-gold"></div>
         </div>
-        <p class="beliefs-intro">Twelve foundations. One faith. Tap any belief to know more.</p>
+        <p class="beliefs-intro">Twelve foundations. One faith. Tap a bubble to learn. <span id="beliefsProgress">0 of 12 explored</span></p>
         <div class="beliefs-grid" data-aos="fade-up">
             <button type="button" class="belief-item" data-title="True Repentance" data-meaning="Turning away from sin and turning fully to God." data-ref="Acts 3:19"><span>True Repentance</span></button>
             <button type="button" class="belief-item" data-title="Born Again Life" data-meaning="A new life in Christ, made alive by the Spirit of God." data-ref="John 3:3"><span>Born Again Life</span></button>
@@ -2097,6 +2119,7 @@ All glory to God! ❤️</p>
             <button type="button" class="belief-item" data-title="Judgement" data-meaning="Jesus Christ will judge the living and the dead." data-ref="Acts 17:31"><span>Judgement</span></button>
             <button type="button" class="belief-item" data-title="Eternal Life" data-meaning="Whoever believes in Jesus receives eternal life." data-ref="John 3:16"><span>Eternal Life</span></button>
         </div>
+        <div class="belief-panel" id="beliefPanel" aria-live="polite"><h3 id="beliefPanelTitle">Tap a bubble</h3><p id="beliefPanelMeaning">Each bubble holds one foundation of our faith.</p><p class="belief-panel-ref" id="beliefPanelRef"></p></div>
         <p class="beliefs-verse">“Contend for the faith that was once for all entrusted to God's holy people.”<span>— Jude 1:3</span></p>
     </section>
 
@@ -2445,20 +2468,27 @@ All glory to God! ❤️</p>
 
     <script>
     (function () {
-        var modal = document.getElementById('beliefModal');
-        if (!modal) return;
-        function close() { modal.hidden = true; }
-        document.querySelectorAll('.belief-item').forEach(function (item) {
+        var items = Array.prototype.slice.call(document.querySelectorAll('.belief-item'));
+        var explored = {};
+        items.forEach(function (item) {
             item.addEventListener('click', function () {
-                document.getElementById('beliefModalTitle').textContent = item.dataset.title;
-                document.getElementById('beliefModalMeaning').textContent = item.dataset.meaning;
-                document.getElementById('beliefModalRef').textContent = item.dataset.ref;
-                modal.hidden = false;
+                items.forEach(function (i) { i.classList.remove('active'); });
+                item.classList.add('active'); item.classList.add('explored');
+                explored[item.dataset.title] = true;
+                document.getElementById('beliefPanelTitle').textContent = item.dataset.title;
+                document.getElementById('beliefPanelMeaning').textContent = item.dataset.meaning;
+                document.getElementById('beliefPanelRef').textContent = item.dataset.ref;
+                var count = Object.keys(explored).length;
+                document.getElementById('beliefsProgress').textContent = count + ' of 12 explored' + (count === 12 ? ' — all twelve!' : '');
             });
+            item.addEventListener('pointermove', function (e) {
+                var r = item.getBoundingClientRect();
+                var x = (e.clientX - r.left) / r.width - 0.5;
+                var y = (e.clientY - r.top) / r.height - 0.5;
+                item.style.transform = 'scale(1.08) translate(' + (x * 8) + 'px,' + (y * 8) + 'px)';
+            });
+            item.addEventListener('pointerleave', function () { item.style.transform = ''; });
         });
-        document.getElementById('beliefModalClose').addEventListener('click', close);
-        modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
-        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
     })();
     </script>
 </body>
