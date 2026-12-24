@@ -1581,6 +1581,26 @@
             #testimonials .t-img-wrapper { width: 118px; height: 118px; }
             #testimonials .t-text { font-size: 0.96rem; max-height: 232px; }
         }
+
+        /* --- COUNSELLING: SHORT CENTRED ONE SLIDE --- */
+        #counselling { min-height: 100svh; display: grid; align-content: center; padding: 5.4rem 1.25rem 1.6rem; }
+        #counselling .counselling-banner { width: min(980px, 100%); margin: 0 auto; padding: clamp(1.8rem, 4vw, 2.7rem) clamp(1.2rem, 4vw, 2.6rem); border-color: rgba(255,215,0,.38); }
+        #counselling h2 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 0.8rem; }
+        #counselling .counselling-copy { max-width: 720px; margin: 0 auto 1.25rem; font-size: 1.02rem; line-height: 1.7; }
+        .counselling-steps { display: flex; justify-content: center; gap: clamp(1.6rem, 6vw, 3.6rem); margin: 0 auto 1.45rem; }
+        .counselling-steps div { display: grid; justify-items: center; gap: 0.45rem; color: #eee; font-size: 0.78rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+        .counselling-steps i { color: var(--gold); font-size: 1.55rem; }
+        #counselling .counselling-verse { max-width: 680px; margin: 1.35rem auto 0.65rem; color: #f3e5b8; font-family: 'Cinzel', serif; font-size: 1rem; line-height: 1.65; }
+        #counselling .counselling-verse span { display: block; margin-top: 0.3rem; color: var(--gold); font-size: 0.72rem; letter-spacing: 2.5px; text-transform: uppercase; }
+        #counselling .counselling-private { margin: 0 auto 0.55rem; color: rgba(255,255,255,.82); font-size: 0.86rem; line-height: 1.5; }
+        #counselling .counselling-private i { color: var(--gold); margin-right: 0.35rem; }
+        #counselling .counselling-safety { max-width: 680px; margin: 0 auto; color: rgba(255,255,255,.58); font-size: 0.76rem; line-height: 1.55; }
+        @media (max-width: 768px) {
+            #counselling { padding-top: 5rem; }
+            #counselling .counselling-copy { font-size: 0.96rem; }
+            .counselling-steps { gap: 1.7rem; }
+            #counselling .counselling-verse { font-size: 0.92rem; }
+        }
     </style>
 </head>
 <body>
@@ -1828,11 +1848,19 @@ All glory to God! ❤️</p>
 
     <!-- COUNSELLING SECTION (Fixed ID from duplicate "school" to "counselling") -->
     <section id="counselling" class="section-padding">
-        <div class="featured-mission" style="background-image: url('https://www.connectedwomen.co/wp-content/uploads/2017/03/The-Potential-Of-Connecting-With-People.gif');" data-aos="fade-up">
+        <div class="featured-mission counselling-banner" style="background-image: url('https://www.connectedwomen.co/wp-content/uploads/2017/03/The-Potential-Of-Connecting-With-People.gif');" data-aos="fade-up">
             <span class="section-tag">Need Help?</span>
             <h2>You're Not Alone</h2>
-            <p>Struggling with suicidal thoughts, anxiety, depression, or any psychological battle? Our trained counsellors are here to listen, pray, and guide you toward hope and healing through Christ.</p>
-            <a href="#contact" class="btn-brutal">Join a Group</a>
+            <p class="counselling-copy">Struggling with suicidal thoughts, anxiety, depression, or any psychological battle? Our trained counsellors are here to listen, pray, and guide you toward hope and healing through Christ.</p>
+            <div class="counselling-steps" aria-label="How we help">
+                <div><i class="fas fa-ear-listen"></i><span>Listen</span></div>
+                <div><i class="fas fa-hands-praying"></i><span>Pray</span></div>
+                <div><i class="fas fa-compass"></i><span>Guide</span></div>
+            </div>
+            <a href="#contact" class="btn-brutal">Talk to Someone</a>
+            <p class="counselling-verse">&ldquo;Come to me, all you who are weary and burdened, and I will give you rest.&rdquo;<span>Matthew 11:28</span></p>
+            <p class="counselling-private"><i class="fas fa-lock"></i> Your conversation stays private.</p>
+            <p class="counselling-safety">If you may act on thoughts of harming yourself, please contact your local emergency services or someone near you right away.</p>
         </div>
     </section>
 
