@@ -2110,7 +2110,7 @@ All glory to God! ❤️</p>
             <h2>Our Core Beliefs</h2>
             <div class="divider-gold"></div>
         </div>
-        <p class="beliefs-intro">Twelve foundations. One faith. Tap a bubble to learn. <span id="beliefsProgress">0 of 12 explored</span></p>
+        <p class="beliefs-intro">Twelve foundations. One faith. Tap a bubble to learn.</p>
         <div class="beliefs-grid" data-aos="fade-up">
             <button type="button" class="belief-item" data-title="True Repentance" data-meaning="Turning away from sin and turning fully to God." data-ref="Acts 3:19"><span>True Repentance</span></button>
             <button type="button" class="belief-item" data-title="Born Again Life" data-meaning="A new life in Christ, made alive by the Spirit of God." data-ref="John 3:3"><span>Born Again Life</span></button>
@@ -2484,8 +2484,6 @@ All glory to God! ❤️</p>
                 document.getElementById('beliefPanelTitle').textContent = item.dataset.title;
                 document.getElementById('beliefPanelMeaning').textContent = item.dataset.meaning;
                 document.getElementById('beliefPanelRef').textContent = item.dataset.ref;
-                var count = Object.keys(explored).length;
-                document.getElementById('beliefsProgress').textContent = count + ' of 12 explored' + (count === 12 ? ' — all twelve!' : '');
             });
             item.addEventListener('pointermove', function (e) {
                 var r = item.getBoundingClientRect();
