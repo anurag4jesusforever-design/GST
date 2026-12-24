@@ -1601,6 +1601,13 @@
             .counselling-steps { gap: 1.7rem; }
             #counselling .counselling-verse { font-size: 0.92rem; }
         }
+
+        /* --- OUTREACH: PILLARS + VERSE --- */
+        .outreach-pillars { display: flex; justify-content: center; gap: clamp(1.8rem, 7vw, 4rem); margin: 0 auto 1.8rem; }
+        .outreach-pillars div { display: grid; justify-items: center; gap: 0.5rem; color: #eee; font-size: 0.8rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; }
+        .outreach-pillars i { color: var(--gold); font-size: 1.7rem; }
+        #bootcamp .outreach-verse { max-width: 680px; margin: 1.6rem auto 0; color: #f3e5b8; font-family: 'Cinzel', serif; font-size: 1.02rem; line-height: 1.65; }
+        #bootcamp .outreach-verse span { display: block; margin-top: 0.3rem; color: var(--gold); font-size: 0.72rem; letter-spacing: 2.5px; text-transform: uppercase; }
     </style>
 </head>
 <body>
@@ -1865,15 +1872,21 @@ All glory to God! ❤️</p>
     </section>
 
     <!-- EVANGELISM BOOTCAMP / OUTREACH MISSION -->
-    <section class="bootcamp-section" id="bootcamp" style="background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)), url('https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=1200&q=80'); background-size: cover; background-position: center; background-attachment: fixed;">
+    <section class="bootcamp-section" id="bootcamp" style="background: linear-gradient(rgba(0,0,0,0.93), rgba(20,14,0,0.88)), url('https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=1200&q=80'); background-size: cover; background-position: center 30%; background-attachment: fixed;">
         <div class="bootcamp-content" data-aos="zoom-in">
             <span class="section-tag">EVANGELISM BOOTCAMP</span>
             <h2>OUTREACH MISSION</h2>
             <p>
-                We train what we believe are the most effective evangelists in the world. 
-                Enrol today and carry the fire to every corner of the earth.
+                We train bold, compassionate evangelists to carry the fire of the Gospel
+                to every corner of the earth.
             </p>
+            <div class="outreach-pillars" aria-label="Train, equip, send">
+                <div><i class="fas fa-fire"></i><span>Train</span></div>
+                <div><i class="fas fa-shield-halved"></i><span>Equip</span></div>
+                <div><i class="fas fa-earth-asia"></i><span>Send</span></div>
+            </div>
             <a href="#contact" class="btn-brutal">Enrol in Bootcamp</a>
+            <p class="outreach-verse">&ldquo;Go into all the world and preach the gospel to all creation.&rdquo;<span>Mark 16:15</span></p>
         </div>
     </section>
 
