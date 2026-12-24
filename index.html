@@ -1661,6 +1661,19 @@
             #beliefs .belief-item i { font-size: 1.05rem; }
             .beliefs-verse { font-size: 0.9rem; }
         }
+
+        /* --- ACCEPTING JESUS: ONE SLIDE --- */
+        #accept { min-height: 100svh; display: grid; align-content: center; padding: 5.4rem 1.25rem 1.6rem; }
+        #accept .section-header { margin-bottom: 1rem; }
+        #accept h2 { font-size: clamp(1.9rem, 4.5vw, 2.7rem); }
+        #accept .faq-container { width: min(820px, 100%); margin: 0 auto; }
+        .salvation-prayer { width: min(820px, 100%); margin: 1.2rem auto 0; padding: 1.5rem; text-align: center; background: rgba(255,215,0,.05); border: 1px solid rgba(255,215,0,.45); border-radius: 22px; }
+        .salvation-prayer h3 { color: var(--gold); margin-bottom: 0.8rem; }
+        .salvation-prayer p { color: #eee; line-height: 1.7; }
+        .salvation-ref { color: #bbb !important; font-size: 0.88rem; margin-top: 0.9rem; }
+        .salvation-verse { font-style: italic; margin: 0.9rem 0 1.2rem; }
+        .salvation-verse span { display: block; color: var(--gold); font-style: normal; font-weight: 700; margin-top: 0.25rem; }
+        @media (max-width: 768px) { #accept { padding-top: 5rem; } .salvation-prayer { padding: 1.15rem; } }
     </style>
 </head>
 <body>
@@ -2095,11 +2108,7 @@ All glory to God! ❤️</p>
             <div class="divider-gold"></div>
         </div>
         <div class="faq-container" data-aos="fade-up">
-            <div class="faq-item" onclick="this.classList.toggle('active')">
-                <div class="faq-header">If Yes? <i class="fas fa-plus"></i></div>
-                <div class="faq-content">You are accepting love and eternal life. God works within you to renew your purpose and transform you from the inside out. This is the beginning of an incredible journey.</div>
-            </div>
-            <div class="faq-item" onclick="this.classList.toggle('active')">
+            <div class="faq-item active" onclick="this.classList.toggle('active')">
                 <div class="faq-header">Who is Jesus Christ? <i class="fas fa-plus"></i></div>
                 <div class="faq-content">Jesus is the Son of God, the Savior of the world, who came in human form to demonstrate God's love and provide forgiveness for our sins through His sacrifice on the cross.</div>
             </div>
@@ -2107,6 +2116,17 @@ All glory to God! ❤️</p>
                 <div class="faq-header">Why do we need Jesus? <i class="fas fa-plus"></i></div>
                 <div class="faq-content">He paid the penalty for our sins on the cross so that we would not have to. Through Him, we receive forgiveness, peace, purpose, and the promise of eternal life.</div>
             </div>
+            <div class="faq-item" onclick="this.classList.toggle('active')">
+                <div class="faq-header">What happens if I say yes? <i class="fas fa-plus"></i></div>
+                <div class="faq-content">You are accepting love and eternal life. God works within you to renew your purpose and transform you from the inside out. This is the beginning of an incredible journey.</div>
+            </div>
+        </div>
+        <div class="salvation-prayer" data-aos="fade-up">
+            <h3>Pray This From Your Heart</h3>
+            <p>“Lord Jesus, I believe You are the Son of God. I believe You died on the cross for my sins and rose again. Please forgive me, cleanse me, and come into my heart. I accept You as my Lord and Saviour. Lead my life from today. Amen.”</p>
+            <p class="salvation-ref">“If you declare with your mouth, ‘Jesus is Lord,’ and believe in your heart that God raised him from the dead, you will be saved.” — Romans 10:9</p>
+            <p class="salvation-verse">“To all who did receive him, he gave the right to become children of God.”<span>— John 1:12</span></p>
+            <a href="#contact" class="btn-brutal">I Prayed — Talk to Someone</a>
         </div>
     </section>
 
